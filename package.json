@@ -8,13 +8,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node -e \"require('node:fs').cpSync('src/prompts','dist/prompts',{recursive:true,filter:(p)=>!p.endsWith('.ts')})\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "npm run typecheck && npm test"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
     "decimal.js": "^10.6.0",
     "zod": "^4.6.7"
   },
