@@ -1,5 +1,19 @@
 /** Typed errors (SPEC §7.4, §11.2). Messages must never contain secrets or invoice text. */
 
+/** The caller's input is unusable (SPEC §4, §7.4): empty, wrong shape, or too large. */
+export class InvalidInputError extends Error {
+  readonly code = "INVALID_REQUEST";
+  readonly reason: "invalid" | "too_large";
+  readonly issues: readonly string[];
+
+  constructor(reason: "invalid" | "too_large", issues: readonly string[]) {
+    super(`Invalid input: ${issues.join("; ")}`);
+    this.name = "InvalidInputError";
+    this.reason = reason;
+    this.issues = issues;
+  }
+}
+
 /** The provider cannot be used right now: not configured, rejected credentials, or rate-limited. */
 export type LlmUnavailableReason = "not_configured" | "authentication" | "rate_limited";
 
