@@ -118,13 +118,13 @@ Node.js 22+. Copy `.env.example` to `.env` before running anything that needs co
 | Start test database | `npm run db:test:up` | Throwaway PostgreSQL in Docker on port 5433 |
 | DB integration tests | `npm run test:db` | Uses `TEST_DATABASE_URL` from `.env.test`; drops and recreates the schema |
 | Stop test database | `npm run db:test:down` | |
+| Dev server | `npm run dev` | Builds, then starts with `.env`; runs migrations at startup |
+| Start built server | `npm start` | Runs `dist/server.js`; env from the environment |
 
 Planned (added in the phase that creates them; not available yet):
 
 | Task | Command | Phase |
 |---|---|---|
-| Dev server | `npm run dev` | 5 |
-| Start built server | `npm start` | 5 |
 | Eval (paid; ask first) | `npm run eval` | 6 |
 | Start everything | `docker compose up --build` | 7 |
 | Eval in Docker (paid; ask first) | `docker compose run --rm app npm run eval` | 7 |

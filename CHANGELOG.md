@@ -33,3 +33,10 @@ Notable changes made during the project.
 - Added `PgInvoiceRepository` with `save` and `findById` for accepted, rejected and failed outcomes, using parameterized SQL only.
 - Added Docker Compose services for PostgreSQL: `db` for development and a throwaway `test-db` for integration tests (`npm run db:test:up`, `npm run test:db`); no local PostgreSQL needed.
 - Added offline mapping tests and database integration tests (skipped when `TEST_DATABASE_URL` is unset).
+
+## Phase 5 - HTTP API
+- Added the Fastify app (SPEC §7, §11.3): `GET /health` (checks the database), `POST /v1/invoices/extractions` (JSON or `text/plain`, 256 KB limit) and `GET /v1/invoices/extractions/:id`.
+- Accepted and rejected invoices return 201 with the stored result; failed extractions are stored and return 502 `LLM_FAILED` or 503 `LLM_UNAVAILABLE`; bad input returns 400, oversize input 413, an unknown id 404 `NOT_FOUND`, and a storage failure 500.
+- Every response carries `X-Request-Id` (reused from the request when valid). Logs are structured JSON and never include the invoice text.
+- Added `src/server.ts`: loads config, runs migrations at startup, then serves. Starts without an API key (extraction then returns 503). Added `npm run dev` and `npm start`.
+- Added endpoint tests using the fake provider and an in-memory repository.
