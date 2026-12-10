@@ -9,9 +9,11 @@
 
 ## What I corrected
 
-I reviewed the work after each phase, clarified requirements, corrected test issues, and made sure the implementation followed the specification.
+I reviewed the specification and implementation at the end of each phase rather than allowing the agent to complete the entire project independently.
 
-I also made sure PostgreSQL ran through Docker and kept the project focused on the actual assessment requirements.
+I clarified ambiguous requirements, reviewed architectural decisions, checked that validation remained deterministic rather than relying on the LLM, and ensured that PostgreSQL ran through Docker rather than requiring a local installation.
+
+I also kept the implementation focused by deferring optional features and avoiding unnecessary frameworks or additional complexity.
 
 ## What I would do with two more days
 
