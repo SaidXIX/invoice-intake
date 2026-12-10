@@ -120,12 +120,12 @@ Node.js 22+. Copy `.env.example` to `.env` before running anything that needs co
 | Stop test database | `npm run db:test:down` | |
 | Dev server | `npm run dev` | Builds, then starts with `.env`; runs migrations at startup |
 | Start built server | `npm start` | Runs `dist/server.js`; env from the environment |
+| Eval (paid; ask first) | `npm run eval` | Real LLM calls on the 10 samples; `-- --no-persist` skips storage, `-- --samples <dir>` |
 
 Planned (added in the phase that creates them; not available yet):
 
 | Task | Command | Phase |
 |---|---|---|
-| Eval (paid; ask first) | `npm run eval` | 6 |
 | Start everything | `docker compose up --build` | 7 |
 | Eval in Docker (paid; ask first) | `docker compose run --rm app npm run eval` | 7 |
 

@@ -40,3 +40,10 @@ Notable changes made during the project.
 - Every response carries `X-Request-Id` (reused from the request when valid). Logs are structured JSON and never include the invoice text.
 - Added `src/server.ts`: loads config, runs migrations at startup, then serves. Starts without an API key (extraction then returns 503). Added `npm run dev` and `npm start`.
 - Added endpoint tests using the fake provider and an in-memory repository.
+
+## Phase 6 - Evaluation
+- Added `npm run eval` (SPEC §10): runs the samples one at a time through `processInvoice` (the API's code path), stores each result unless `--no-persist`, and scores them against `expected.json`.
+- Scoring follows SPEC §10.3; a failed extraction counts as wrong on every field. The rejection cause is checked by code, not wording.
+- The report prints overall results, accuracy per field with each wrong value, accepted/rejected/failed counts, and per-invoice tokens and cost with totals, mean and prompt-cache usage.
+- Setup problems (missing or inconsistent samples, no API key, no database) stop the run with exit code 1.
+- Added scoring and runner tests; the runner test drives the 10 samples through the real pipeline with the fake provider.
