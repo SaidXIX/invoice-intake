@@ -47,3 +47,10 @@ Notable changes made during the project.
 - The report prints overall results, accuracy per field with each wrong value, accepted/rejected/failed counts, and per-invoice tokens and cost with totals, mean and prompt-cache usage.
 - Setup problems (missing or inconsistent samples, no API key, no database) stop the run with exit code 1.
 - Added scoring and runner tests; the runner test drives the 10 samples through the real pipeline with the fake provider.
+
+## Phase 7 - Docker
+- Added a multi-stage `Dockerfile` (SPEC §15): builds TypeScript, then a slim Node 22 runtime image running as the non-root `node` user.
+- `docker-compose.yml` now runs the `app` and `db` services. The app waits for a healthy database, runs migrations at startup, reads `.env` (optional) and has its own `/health` healthcheck; `DATABASE_URL` and `PORT` are set by Compose. `./samples` is mounted read-only for the eval.
+- The eval runs in the container: `docker compose run --rm app npm run eval`. `npm run eval` and `npm start` now run the compiled `dist/` directly.
+- Added `run.sh`: checks `.env` has an API key (without printing it), builds and starts everything, then runs the eval.
+- Added `README.md` with the Docker quick start.

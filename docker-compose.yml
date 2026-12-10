@@ -1,8 +1,31 @@
-# PostgreSQL for local development and for database integration tests (SPEC §15).
-# The application service is added in Phase 7.
+# Application and PostgreSQL (SPEC §15).
+#   Start:      docker compose up --build        (API on http://localhost:3000)
+#   Eval:       docker compose run --rm app npm run eval   (paid: real LLM calls)
+#   Or both:    ./run.sh
 
 services:
-  # Development database: `docker compose up -d db`. Matches DATABASE_URL in .env.example.
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Inside Compose the database is the `db` service; this overrides DATABASE_URL from .env.
+      DATABASE_URL: postgres://${POSTGRES_USER:-invoice}:${POSTGRES_PASSWORD:-invoice}@db:5432/${POSTGRES_DB:-invoice_intake}
+      PORT: "3000"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./samples:/app/samples:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/health >/dev/null || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
   db:
     image: postgres:16-alpine
     environment:
@@ -10,6 +33,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-invoice}
       POSTGRES_DB: ${POSTGRES_DB:-invoice_intake}
     ports:
+      # Exposed on the host for local development (`npm run dev`) and inspection.
       - "127.0.0.1:5432:5432"
     volumes:
       - db-data:/var/lib/postgresql/data

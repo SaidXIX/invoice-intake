@@ -113,20 +113,16 @@ Node.js 22+. Copy `.env.example` to `.env` before running anything that needs co
 | Watch tests | `npm run test:watch` | |
 | Typecheck + tests | `npm run check` | Run before reporting a task done |
 | Build | `npm run build` | Compiles `src/` to `dist/`, copies prompts and migrations |
+| Start everything | `docker compose up --build -d --wait app` | App + PostgreSQL in Docker; API on port 3000 |
+| Eval in Docker (paid; ask first) | `docker compose run --rm app npm run eval` | |
+| Build, start and eval (paid; ask first) | `./run.sh` | Checks `.env` has a key first |
 | Start dev database | `docker compose up -d db` | PostgreSQL in Docker; matches `DATABASE_URL` in `.env.example` |
 | Run migrations | `npm run migrate` | Builds, then applies pending migrations to `DATABASE_URL` |
 | Start test database | `npm run db:test:up` | Throwaway PostgreSQL in Docker on port 5433 |
 | DB integration tests | `npm run test:db` | Uses `TEST_DATABASE_URL` from `.env.test`; drops and recreates the schema |
 | Stop test database | `npm run db:test:down` | |
 | Dev server | `npm run dev` | Builds, then starts with `.env`; runs migrations at startup |
-| Start built server | `npm start` | Runs `dist/server.js`; env from the environment |
-| Eval (paid; ask first) | `npm run eval` | Real LLM calls on the 10 samples; `-- --no-persist` skips storage, `-- --samples <dir>` |
-
-Planned (added in the phase that creates them; not available yet):
-
-| Task | Command | Phase |
-|---|---|---|
-| Start everything | `docker compose up --build` | 7 |
-| Eval in Docker (paid; ask first) | `docker compose run --rm app npm run eval` | 7 |
+| Start built server | `npm start` | Runs `dist/server.js` (build first); reads `.env` if present |
+| Eval (paid; ask first) | `npm run eval` | Runs `dist/` (build first); real LLM calls on the 10 samples; `-- --no-persist` skips storage, `-- --samples <dir>` |
 
 Git: commit after each completed phase, with a message naming the phase.

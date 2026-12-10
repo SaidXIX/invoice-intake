@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node -e \"for (const d of ['prompts','db/migrations']) require('node:fs').cpSync('src/'+d,'dist/'+d,{recursive:true,filter:(f)=>!f.endsWith('.ts')})\"",
-    "start": "node dist/server.js",
+    "start": "node --env-file-if-exists=.env dist/server.js",
     "dev": "npm run build && node --env-file-if-exists=.env dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -19,7 +19,7 @@
     "db:test:up": "docker compose --profile test up -d --wait test-db",
     "db:test:down": "docker compose --profile test rm -sf test-db",
     "test:db": "node --env-file=.env.test node_modules/vitest/vitest.mjs run tests/db",
-    "eval": "npm run build && node --env-file-if-exists=.env dist/eval/cli.js"
+    "eval": "node --env-file-if-exists=.env dist/eval/cli.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",
