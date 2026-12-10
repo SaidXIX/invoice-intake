@@ -8,6 +8,8 @@ coverage/
 .env
 .env.*
 !.env.example
+# Local test-database connection only; holds no secrets.
+!.env.test
 
 # Eval reports
 reports/

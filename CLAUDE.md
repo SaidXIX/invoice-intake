@@ -112,14 +112,17 @@ Node.js 22+. Copy `.env.example` to `.env` before running anything that needs co
 | Tests for one area | `npm test -- tests/<path>` | Run after each change |
 | Watch tests | `npm run test:watch` | |
 | Typecheck + tests | `npm run check` | Run before reporting a task done |
-| Build | `npm run build` | Compiles `src/` to `dist/` |
+| Build | `npm run build` | Compiles `src/` to `dist/`, copies prompts and migrations |
+| Start dev database | `docker compose up -d db` | PostgreSQL in Docker; matches `DATABASE_URL` in `.env.example` |
+| Run migrations | `npm run migrate` | Builds, then applies pending migrations to `DATABASE_URL` |
+| Start test database | `npm run db:test:up` | Throwaway PostgreSQL in Docker on port 5433 |
+| DB integration tests | `npm run test:db` | Uses `TEST_DATABASE_URL` from `.env.test`; drops and recreates the schema |
+| Stop test database | `npm run db:test:down` | |
 
 Planned (added in the phase that creates them; not available yet):
 
 | Task | Command | Phase |
 |---|---|---|
-| DB integration tests | `TEST_DATABASE_URL=… npm test -- tests/db` | 4 |
-| Run migrations | `npm run migrate` | 4 |
 | Dev server | `npm run dev` | 5 |
 | Start built server | `npm start` | 5 |
 | Eval (paid; ask first) | `npm run eval` | 6 |
