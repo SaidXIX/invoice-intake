@@ -8,6 +8,12 @@ COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
 RUN npm run build
 
+# Test image for `./run.sh --test`: dev dependencies plus the test suite. Never shipped.
+FROM build AS test
+COPY vitest.config.ts ./
+COPY tests ./tests
+CMD ["npm", "test"]
+
 FROM node:22-alpine AS runtime
 ENV NODE_ENV=production \
     NPM_CONFIG_UPDATE_NOTIFIER=false

@@ -17,6 +17,14 @@ cp .env.example .env      # then set ANTHROPIC_API_KEY in .env
 
 `run.sh` builds and starts the API and database, waits until both are healthy, then runs the evaluation on the 10 sample invoices and prints field accuracy, accepted/rejected counts and cost. **The evaluation makes real LLM calls and costs money.** On Windows, run it from Git Bash or WSL.
 
+### Without an API key
+
+```sh
+./run.sh --test
+```
+
+Starts the same services, checks the API's `/health`, then runs the full automated test suite in a container (unit, HTTP, eval scoring, and database tests against a throwaway PostgreSQL). The tests use a fake LLM provider: no Anthropic API calls, no key, no `.env` needed.
+
 The same steps by hand:
 
 ```sh

@@ -54,3 +54,8 @@ Notable changes made during the project.
 - The eval runs in the container: `docker compose run --rm app npm run eval`. `npm run eval` and `npm start` now run the compiled `dist/` directly.
 - Added `run.sh`: checks `.env` has an API key (without printing it), builds and starts everything, then runs the eval.
 - Added `README.md` with the Docker quick start.
+
+## run.sh test mode
+- Added `./run.sh --test`: starts the app and database, checks `/health`, then runs the full test suite (including database tests against a throwaway PostgreSQL) in a container. No API key or Anthropic calls.
+- Added a `test` stage to the `Dockerfile` and a `test` Compose service (profile `test`) for it. The runtime image is unchanged.
+- `run.sh` prints which mode is running; the evaluation mode is unchanged.

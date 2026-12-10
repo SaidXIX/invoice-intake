@@ -116,6 +116,7 @@ Node.js 22+. Copy `.env.example` to `.env` before running anything that needs co
 | Start everything | `docker compose up --build -d --wait app` | App + PostgreSQL in Docker; API on port 3000 |
 | Eval in Docker (paid; ask first) | `docker compose run --rm app npm run eval` | |
 | Build, start and eval (paid; ask first) | `./run.sh` | Checks `.env` has a key first |
+| Build, start and test in Docker | `./run.sh --test` | No API key; full suite incl. DB tests |
 | Start dev database | `docker compose up -d db` | PostgreSQL in Docker; matches `DATABASE_URL` in `.env.example` |
 | Run migrations | `npm run migrate` | Builds, then applies pending migrations to `DATABASE_URL` |
 | Start test database | `npm run db:test:up` | Throwaway PostgreSQL in Docker on port 5433 |

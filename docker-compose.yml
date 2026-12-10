@@ -61,5 +61,19 @@ services:
       timeout: 3s
       retries: 30
 
+  # Runs the automated tests (unit, HTTP, eval scoring, database) with no API key: `./run.sh --test`.
+  test:
+    build:
+      context: .
+      target: test
+    profiles: ["test"]
+    environment:
+      TEST_DATABASE_URL: postgres://invoice:invoice_test@test-db:5432/invoice_intake_test
+    volumes:
+      - ./samples:/app/samples:ro
+    depends_on:
+      test-db:
+        condition: service_healthy
+
 volumes:
   db-data:
