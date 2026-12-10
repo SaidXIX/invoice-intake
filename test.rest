@@ -1,0 +1,58 @@
+@baseUrl = http://localhost:3000
+@requestId = invoice-test-001
+@invoiceId = REPLACE_WITH_INVOICE_ID
+
+### 1. Health check
+GET {{baseUrl}}/health
+
+
+### 2. Submit invoice as plain text
+POST {{baseUrl}}/v1/invoices/extractions
+Content-Type: text/plain
+X-Request-Id: {{requestId}}
+
+< ./samples/invoice_01.txt
+
+
+### 3. Submit invoice as JSON
+POST {{baseUrl}}/v1/invoices/extractions
+Content-Type: application/json
+
+{
+  "text": "INVOICE\nSupplier: Example Company\nInvoice Number: INV-2026-001\nDate: 2026-12-01\nCurrency: USD\nItem: Software License, Quantity: 2, Unit Price: 50.00, Amount: 100.00\nTax: 0.00\nTotal: 100.00",
+  "source_name": "manual-test",
+  "external_id": "TEST-001"
+}
+
+
+### 4. Invalid request: missing text
+POST {{baseUrl}}/v1/invoices/extractions
+Content-Type: application/json
+
+{
+  "source_name": "invalid-test"
+}
+
+
+### 5. Invalid request: empty invoice text
+POST {{baseUrl}}/v1/invoices/extractions
+Content-Type: application/json
+
+""
+
+
+### 6. Retrieve an invoice by ID
+GET {{baseUrl}}/v1/invoices/extractions/{{invoiceId}}
+
+
+### 7. Retrieve a nonexistent invoice
+GET {{baseUrl}}/v1/invoices/extractions/00000000-0000-0000-0000-000000000000
+
+
+### 8. Test custom request ID
+GET {{baseUrl}}/health
+X-Request-Id: my-custom-request-123
+
+
+### 9. Test unknown endpoint
+GET {{baseUrl}}/this-route-does-not-exist

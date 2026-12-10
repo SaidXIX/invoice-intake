@@ -543,7 +543,7 @@ The command exits with code `0` when the run completes, even if some fields are 
 
 Also implemented: `/health`, request ids and structured logs, startup migrations, and the Docker test mode.
 
-**Left out on purpose, or not done yet:**
+**Not done yet:**
 - **No repair attempt.** SPEC §11.2 describes one retry with the validation errors when the model output is malformed. It was deferred, so malformed output fails straight away with `LLM_FAILED`.
 - **No list endpoint and no duplicate detection.** `GET /v1/invoices/extractions?status=…` and the `possible_duplicate` warning (§7.1, §8.4) are optional "should" items and are not built.
 - **The evaluation prints to the terminal only.** It writes no JSON report file, and has no `--out` or `--no-cache` options.
